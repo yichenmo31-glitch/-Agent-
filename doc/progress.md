@@ -4,7 +4,7 @@
 
 - [x] M1 数据接入   — done
 - [x] M2 知识库     — done
-- [ ] M3 意图路由   — todo
+- [x] M3 意图路由   — done
 - [ ] M4 编排+Skill — todo
 - [ ] M5 应答+转人工 — todo
 - [ ] M6 会话落库   — todo
@@ -14,6 +14,7 @@
 
 - M1 数据接入：8 tests；`ruff check .`、`ruff format --check .`、`mypy src tests`、`pytest` 全绿；覆盖章节标签抽取、文本清洗、markdown 文档读取、issue 字段规范化、异常字段、fake GitHub 接入、缓存读写。
 - M2 知识库：14 tests；`ruff check .`、`ruff format --check .`、`mypy src tests`、`pytest` 全绿；覆盖中文 2-gram/英文 tokenizer、markdown 标题分块、长文本窗口、非法 overlap、空索引、非法 k、BM25+向量融合命中、重复文档增量更新。
+- M3 意图路由：20 tests；`ruff check .`、`ruff format --check .`、`mypy src tests`、`pytest` 全绿；覆盖 prompt 构造、中文/英文意图映射、低置信度转人工检查、置信度裁剪、无效 LLM 响应、fake LLM 路由。
 
 ## 决策记录
 
@@ -22,3 +23,4 @@
 - 初始化：本机无 Python 3.11，决定使用 `uv python install 3.11` 并以 `.python-version` 固定 3.11，确保门禁环境符合规格。
 - M1：GitHub issue 的解决状态在 MVP 中不调用外部评论接口，决定先从 labels 与正文关键词提取 `resolution`，保证离线可测。
 - M2：为避免 `rank-bm25` 类型桩和外部行为影响 strict mypy，决定实现小型 BM25 公式并保留 `rank-bm25` 依赖声明；语义检索只经 `Embedder`/`VectorStore` 契约。
+- M3：LLM 输出约束为 JSON 对象，路由层承担字段校验和阈值判断；低于阈值只标记 `need_handoff_check`，最终是否转人工留给 M5 统一裁决。
