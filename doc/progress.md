@@ -19,6 +19,7 @@
 - M5 应答+转人工：43 tests；`ruff check .`、`ruff format --check .`、`mypy src tests`、`pytest` 全绿；覆盖置信度线、高风险线、情绪线、连续未解决线、skill 建议、无证据不作答、有诊断作为证据、转人工摘要、带引证合成回答。
 - M6 会话落库：49 tests；`ruff check .`、`ruff format --check .`、`mypy src tests`、`pytest` 全绿；覆盖 Pydantic JSON 序列化往返、非法 payload、SQLite schema 初始化、写入、按 conversation/intent/handoff/limit 查询、重复 turn_id、非法 limit、M5 响应契约落库。
 - M7 评估引擎：55 tests；`ruff check .`、`ruff format --check .`、`mypy src tests`、`pytest` 全绿；覆盖评估集保存/读取、非法评估集、GSB judge 解析、faithfulness judge 解析、固定假管线完整指标、badcase 分布、非法 k、改动前后报告对比。
+- 全局收尾：`scripts/check.sh` 通过；本机 PowerShell 未将 `sh` 放入 PATH，使用 `C:\Program Files\Git\bin\sh.exe scripts/check.sh` 验证，结果为 ruff/mypy/pytest 全绿，55 passed。
 
 ## 决策记录
 
