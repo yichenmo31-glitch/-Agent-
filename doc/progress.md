@@ -3,7 +3,7 @@
 ## 模块状态
 
 - [x] M1 数据接入   — done
-- [ ] M2 知识库     — todo
+- [x] M2 知识库     — done
 - [ ] M3 意图路由   — todo
 - [ ] M4 编排+Skill — todo
 - [ ] M5 应答+转人工 — todo
@@ -13,6 +13,7 @@
 ## 各模块验收记录
 
 - M1 数据接入：8 tests；`ruff check .`、`ruff format --check .`、`mypy src tests`、`pytest` 全绿；覆盖章节标签抽取、文本清洗、markdown 文档读取、issue 字段规范化、异常字段、fake GitHub 接入、缓存读写。
+- M2 知识库：14 tests；`ruff check .`、`ruff format --check .`、`mypy src tests`、`pytest` 全绿；覆盖中文 2-gram/英文 tokenizer、markdown 标题分块、长文本窗口、非法 overlap、空索引、非法 k、BM25+向量融合命中、重复文档增量更新。
 
 ## 决策记录
 
@@ -20,3 +21,4 @@
 - 初始化：`doc/PRD.md` 与 `doc/design.md` 不存在，按 `doc/prompt.md` 第 5 节 backstop 契约实现。
 - 初始化：本机无 Python 3.11，决定使用 `uv python install 3.11` 并以 `.python-version` 固定 3.11，确保门禁环境符合规格。
 - M1：GitHub issue 的解决状态在 MVP 中不调用外部评论接口，决定先从 labels 与正文关键词提取 `resolution`，保证离线可测。
+- M2：为避免 `rank-bm25` 类型桩和外部行为影响 strict mypy，决定实现小型 BM25 公式并保留 `rank-bm25` 依赖声明；语义检索只经 `Embedder`/`VectorStore` 契约。
