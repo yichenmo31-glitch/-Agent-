@@ -7,7 +7,7 @@
 - [x] M3 意图路由   — done
 - [x] M4 编排+Skill — done
 - [x] M5 应答+转人工 — done
-- [ ] M6 会话落库   — todo
+- [x] M6 会话落库   — done
 - [ ] M7 评估引擎   — todo
 
 ## 各模块验收记录
@@ -17,6 +17,7 @@
 - M3 意图路由：20 tests；`ruff check .`、`ruff format --check .`、`mypy src tests`、`pytest` 全绿；覆盖 prompt 构造、中文/英文意图映射、低置信度转人工检查、置信度裁剪、无效 LLM 响应、fake LLM 路由。
 - M4 编排+Skill：33 tests；`ruff check .`、`ruff format --check .`、`mypy src tests`、`pytest` 全绿；覆盖 Skill 注册表、意图到 skill 顺序规划、编排层素材合并、闲聊兜底、search_docs 引证转换、空检索转人工建议、报错根因分类、历史工单匹配、draft_ticket 只产草稿。
 - M5 应答+转人工：43 tests；`ruff check .`、`ruff format --check .`、`mypy src tests`、`pytest` 全绿；覆盖置信度线、高风险线、情绪线、连续未解决线、skill 建议、无证据不作答、有诊断作为证据、转人工摘要、带引证合成回答。
+- M6 会话落库：49 tests；`ruff check .`、`ruff format --check .`、`mypy src tests`、`pytest` 全绿；覆盖 Pydantic JSON 序列化往返、非法 payload、SQLite schema 初始化、写入、按 conversation/intent/handoff/limit 查询、重复 turn_id、非法 limit、M5 响应契约落库。
 
 ## 决策记录
 
@@ -28,3 +29,4 @@
 - M3：LLM 输出约束为 JSON 对象，路由层承担字段校验和阈值判断；低于阈值只标记 `need_handoff_check`，最终是否转人工留给 M5 统一裁决。
 - M4：Skill 统一返回 `SkillResult`，由编排器合并为 `AnswerMaterial`；`draft_ticket` 仅创建 `TicketDraft`，不提供任何真实提交路径。
 - M5：转人工判定集中在 responder，M4 只给建议；无 citations 且无 diagnosis 时视为无证据，直接转人工并避免编造答案。
+- M6：SQLite 表保留索引列用于查询，同时将完整 `ConversationRecord` 作为 JSON payload 存储，避免 schema 演进时破坏 M7 读取契约。
